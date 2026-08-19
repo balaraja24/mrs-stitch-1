@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mrs Stitch — Blouse House | Designer Blouses &amp; Tailoring in Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-bg-dark:#000000;
+    --color-bg-card:#1b1b1b;
+    --color-bg-light:#fcf8f9;
+    --color-primary:#aa2f55;
+    --color-primary-light:#ffd9df;
+    --color-text-white:#ffffff;
+    --color-text-muted:#e5e1e2;
+    --color-text-soft:#cfc4c5;
+    --color-border:rgba(207,196,197,0.2);
+    --color-border-soft:rgba(207,196,197,0.1);
+    --font-serif:'Bodoni Moda', serif;
+    --font-sans:'Montserrat', sans-serif;
+    --container-max:1280px;
+    --gutter:64px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--font-sans);
+    background:linear-gradient(90deg, rgb(252,248,249) 0%, rgb(252,248,249) 100%);
+    color:var(--color-text-white);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{display:block;max-width:100%;}
+
+  a{color:inherit;text-decoration:none;}
+
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:var(--container-max);
+    margin:0 auto;
+    padding-left:var(--gutter);
+    padding-right:var(--gutter);
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-sans);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    text-align:center;
+    cursor:pointer;
+    border:none;
+    transition:opacity .2s ease, background-color .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{opacity:.85;}
+
+  .btn--fill{
+    background:var(--color-primary);
+    color:var(--color-text-white);
+    padding:16.5px 32px;
+  }
+
+  .btn--outline{
+    background:transparent;
+    color:var(--color-text-white);
+    border:1px solid var(--color-text-soft);
+    padding:17px 33px;
+  }
+
+  .btn--outline-brand{
+    background:transparent;
+    color:var(--color-primary);
+    border:1px solid var(--color-primary);
+    letter-spacing:2.4px;
+    padding:13px 25px;
+  }
+
+  .btn--small-fill{
+    background:var(--color-primary);
+    color:var(--color-text-white);
+    letter-spacing:2.4px;
+    padding:12.5px 24px;
+  }
+
+  /* ============ 1. TOP ANNOUNCEMENT BAR ============ */
+  .announcement-bar{
+    background:var(--color-bg-dark);
+    border-bottom:1px solid var(--color-border);
+    padding:14.5px 16px;
+    text-align:center;
+  }
+  .announcement-bar p{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    color:var(--color-text-soft);
+  }
+
+  /* ============ 2. HEADER / NAVIGATION ============ */
+  .site-header{
+    background:var(--color-bg-dark);
+    border-bottom:1px solid var(--color-border);
+    padding:16px var(--gutter) 17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    position:relative;
+  }
+
+  .brand-mark .brand-name{
+    font-family:var(--font-serif);
+    font-size:24px;
+    letter-spacing:-1.2px;
+    text-transform:uppercase;
+    color:var(--color-text-white);
+  }
+
+  .brand-mark .brand-sub{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:4.8px;
+    color:rgba(255,255,255,0.7);
+    margin-top:4px;
+  }
+
+  .main-nav ul{
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+
+  .main-nav a{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2.4px;
+    color:var(--color-text-white);
+    opacity:.8;
+    padding-bottom:5px;
+    transition:opacity .2s ease, color .2s ease;
+  }
+  .main-nav a:hover{opacity:1;}
+
+  .main-nav a.is-active{
+    color:var(--color-primary);
+    font-weight:700;
+    opacity:1;
+    border-bottom:1px solid var(--color-primary);
+  }
+
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:28px;
+    height:22px;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .nav-toggle span{
+    display:block;
+    height:2px;
+    width:100%;
+    background:var(--color-text-white);
+  }
+
+  /* ============ 3. HERO SECTION ============ */
+  .hero{
+    position:relative;
+    background:var(--color-bg-dark);
+    min-height:720px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+  }
+
+  .hero-media{
+    position:absolute;
+    inset:0;
+  }
+
+  .hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.6;
+  }
+
+  .hero-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, #000 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%);
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    width:100%;
+    padding:80px var(--gutter);
+  }
+
+  .hero-content{
+    max-width:660px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    backdrop-filter:blur(2px);
+    background:rgba(0,0,0,0.4);
+    border:1px solid rgba(170,47,85,0.3);
+    padding:11.5px 17px 10.5px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2.4px;
+    color:var(--color-primary-light);
+    margin-bottom:24px;
+  }
+
+  .hero-title{
+    font-family:var(--font-serif);
+    font-size:64px;
+    line-height:1.1;
+    letter-spacing:-1.28px;
+    color:var(--color-text-white);
+    margin-bottom:24px;
+  }
+
+  .hero-title em{
+    display:block;
+    font-style:italic;
+    color:var(--color-primary-light);
+  }
+
+  .hero-subtitle{
+    font-family:var(--font-serif);
+    font-size:24px;
+    line-height:1.4;
+    color:var(--color-text-muted);
+    max-width:576px;
+    margin-bottom:24px;
+  }
+
+  .hero-desc{
+    font-size:16px;
+    line-height:1.6;
+    color:var(--color-text-soft);
+    max-width:512px;
+    margin-bottom:40px;
+  }
+
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+
+  /* ============ 4. TRUST HIGHLIGHTS ============ */
+  .trust-highlights{
+    background:var(--color-bg-light);
+    border-bottom:1px solid #ddd9da;
+    padding:48px var(--gutter) 49px;
+  }
+
+  .trust-grid{
+    max-width:var(--container-max);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:32px;
+  }
+
+  .trust-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .trust-item .icon{
+    height:24px;
+    width:auto;
+    margin-bottom:12px;
+  }
+
+  .trust-item span{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    color:#000000;
+  }
+
+  /* ============ 5. BLOUSE HOUSE SERVICES (Bento Grid) ============ */
+  .services{
+    background:var(--color-bg-dark);
+    padding:128px var(--gutter);
+  }
+
+  .services-inner{
+    max-width:var(--container-max);
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:64px;
+  }
+
+  .section-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .section-heading .eyebrow-text{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2.4px;
+    color:var(--color-primary-light);
+    margin-bottom:16px;
+  }
+
+  .section-heading h2{
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:32px;
+    line-height:1.3;
+    color:var(--color-text-white);
+    max-width:672px;
+  }
+
+  .section-heading .divider{
+    width:64px;
+    height:1px;
+    background:var(--color-primary);
+    margin-top:24px;
+    border:none;
+  }
+
+  .bento-grid{
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    grid-auto-rows:300px;
+    gap:16px;
+  }
+
+  .bento-card{
+    position:relative;
+    background:var(--color-bg-card);
+    overflow:hidden;
+  }
+
+  .bento-card img.bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .card-large{
+    grid-column:span 8;
+    grid-row:span 2;
+  }
+  .card-large img.bg{opacity:.8;}
+  .card-large .gradient{
+    position:absolute;inset:0;
+    background:linear-gradient(to top, #000 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%);
+  }
+  .card-large .card-content{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    padding:34px 32px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .tag{
+    display:inline-flex;
+    align-self:flex-start;
+    backdrop-filter:blur(4px);
+    background:rgba(170,47,85,0.8);
+    padding:4px 12px;
+    font-size:10px;
+    color:var(--color-text-white);
+  }
+  .card-large h3{
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:28px;
+    color:var(--color-text-white);
+    margin-top:4px;
+  }
+  .card-large p{
+    font-size:16px;
+    line-height:1.5;
+    color:var(--color-text-muted);
+    max-width:448px;
+  }
+
+  .card-small{
+    grid-column:span 4;
+    grid-row:span 1;
+  }
+  .card-small img.bg{opacity:.8;}
+  .card-small .gradient{
+    position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  }
+  .card-small .card-content{
+    position:absolute;
+    bottom:0;left:0;
+    padding:24px 24px 28px;
+  }
+  .card-small h3{
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:22px;
+    color:var(--color-text-white);
+  }
+
+  .card-wide{
+    grid-column:span 6;
+    grid-row:span 1;
+    display:flex;
+    align-items:center;
+  }
+  .card-wide .card-panel{
+    backdrop-filter:blur(2px);
+    background:rgba(246,243,244,0.05);
+    border:1px solid var(--color-border-soft);
+    padding:33px;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .card-wide .icon-row{
+    margin-bottom:16px;
+  }
+  .card-wide .icon-row svg{width:auto;height:25px;}
+  .card-wide h3{
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:22px;
+    color:var(--color-text-white);
+    margin-bottom:8px;
+  }
+  .card-wide p{
+    font-size:14px;
+    line-height:1.45;
+    color:var(--color-text-muted);
+  }
+
+  .card-wide-img{
+    grid-column:span 6;
+    grid-row:span 1;
+  }
+  .card-wide-img img.bg{opacity:.6;}
+  .card-wide-img .gradient{
+    position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%);
+  }
+  .card-wide-img .card-content{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    padding:32px;
+    display:flex;
+    align-items:flex-end;
+  }
+  .card-wide-img h3{
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:22px;
+    color:var(--color-text-white);
+    margin-bottom:11px;
+  }
+  .card-wide-img .view-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:16px;
+    color:var(--color-primary-light);
+  }
+  .card-wide-img .view-link svg{width:11px;height:11px;}
+
+  /* ============ 17. FOOTER ============ */
+  .site-footer{
+    background:var(--color-bg-dark);
+    border-top:1px solid var(--color-border-soft);
+    padding:65px var(--gutter) 64px;
+  }
+
+  .footer-grid{
+    max-width:var(--container-max);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+  }
+
+  .footer-brand .brand-name{
+    font-family:var(--font-serif);
+    font-size:32px;
+    text-transform:uppercase;
+    color:var(--color-text-white);
+    margin-bottom:8px;
+  }
+
+  .footer-brand .brand-sub{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:4.8px;
+    color:rgba(255,255,255,0.7);
+    margin-bottom:24px;
+  }
+
+  .footer-brand p{
+    font-size:16px;
+    line-height:1.6;
+    color:rgba(255,255,255,0.6);
+    max-width:270px;
+    margin-bottom:24px;
+  }
+
+  .footer-socials{
+    display:flex;
+    gap:16px;
+  }
+  .footer-socials a svg{width:20px;height:20px;display:block;}
+
+  .footer-col h4{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2.4px;
+    color:var(--color-primary);
+    margin-bottom:24px;
+  }
+
+  .footer-col ul li{margin-top:16px;}
+  .footer-col ul li:first-child{margin-top:0;}
+
+  .footer-col ul a{
+    font-size:16px;
+    color:rgba(255,255,255,0.6);
+    transition:color .2s ease;
+  }
+  .footer-col ul a:hover{color:var(--color-text-white);}
+
+  .footer-bottom{
+    max-width:var(--container-max);
+    margin:48px auto 0;
+    padding-top:33px;
+    border-top:1px solid var(--color-border-soft);
+    text-align:center;
+  }
+
+  .footer-bottom p{
+    font-size:14px;
+    letter-spacing:1.4px;
+    color:rgba(255,255,255,0.4);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1080px){
+    :root{--gutter:40px;}
+    .hero-title{font-size:52px;}
+    .card-large{grid-column:span 12;}
+    .card-small{grid-column:span 6;}
+    .card-wide, .card-wide-img{grid-column:span 12;}
+    .footer-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+
+  @media (max-width: 860px){
+    .main-nav{
+      position:absolute;
+      top:100%;left:0;right:0;
+      background:var(--color-bg-dark);
+      border-bottom:1px solid var(--color-border);
+      flex-direction:column;
+      padding:8px 0;
+      display:none;
+    }
+    .main-nav.is-open{display:flex;}
+    .main-nav ul{
+      flex-direction:column;
+      align-items:flex-start;
+      width:100%;
+      gap:0;
+    }
+    .main-nav ul li{width:100%;padding:14px var(--gutter);border-bottom:1px solid var(--color-border-soft);}
+    .main-nav a{padding-bottom:0;border-bottom:none !important;}
+    .nav-toggle{display:flex;}
+    .header-actions .btn--outline-brand{display:none;}
+  }
+
+  @media (max-width: 720px){
+    :root{--gutter:24px;}
+    .hero{min-height:auto;}
+    .hero-inner{padding:64px var(--gutter);}
+    .hero-title{font-size:38px;}
+    .hero-subtitle{font-size:19px;}
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{width:100%;}
+
+    .trust-grid{grid-template-columns:repeat(2, 1fr);gap:32px 16px;}
+
+    .services{padding:80px var(--gutter);}
+    .section-heading h2{font-size:26px;}
+
+    .bento-grid{grid-auto-rows:auto;}
+    .card-large{grid-column:span 12;grid-row:auto;aspect-ratio:4/3;}
+    .card-small{grid-column:span 12;grid-row:auto;height:220px;}
+    .card-wide{grid-column:span 12;grid-row:auto;min-height:220px;}
+    .card-wide-img{grid-column:span 12;grid-row:auto;height:260px;}
+
+    .footer-grid{grid-template-columns:1fr;gap:40px;}
+    .site-footer{padding:56px var(--gutter) 48px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <p>DESIGNER BLOUSES • BRIDAL BLOUSES • CUSTOM TAILORING • FASHION DESIGNING CLASSES</p>
+  </div>
+
+  <!-- 2. HEADER / NAVIGATION -->
+  <header class="site-header">
+    <div class="brand-mark">
+      <div class="brand-name">Mrs Stitch</div>
+      <div class="brand-sub">BLOUSE HOUSE</div>
+    </div>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#" style="opacity:.8;">Home</a></li>
+        <li><a href="#" class="is-active">Boutique</a></li>
+        <li><a href="#services">Tailoring</a></li>
+        <li><a href="#services">Institute</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#book" class="btn btn--outline-brand">Book an Appointment</a>
+      <a href="#courses" class="btn btn--small-fill">Join a Course</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="https://www.figma.com/api/mcp/asset/93afcc0c-3827-47d2-a2bb-ca9a3b091e1d.png" alt="Bridal blouse model">
+    </div>
+    <div class="hero-inner">
+      <div class="wrap" style="padding:0;">
+        <div class="hero-content">
+          <span class="eyebrow">CHENNAI'S PREMIER BOUTIQUE &amp; INSTITUTE</span>
+          <h1 class="hero-title">
+            Perfectly Stitched.
+            <em>Beautifully You.</em>
+          </h1>
+          <p class="hero-subtitle">Designer Blouse Stitching &amp; Tailoring Services in Chennai</p>
+          <p class="hero-desc">Experience the pinnacle of traditional craftsmanship and modern fashion education. From custom bridal wear to professional tailoring courses.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn--fill">Book a Blouse Appointment</a>
+            <a href="#courses" class="btn btn--outline">Explore Our Courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRUST HIGHLIGHTS -->
+  <section class="trust-highlights">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <img class="icon" src="https://www.figma.com/api/mcp/asset/5393f04c-69c2-4980-a528-f8ebb87ca7a4.svg" alt="">
+        <span>CUSTOM FIT</span>
+      </div>
+      <div class="trust-item">
+        <img class="icon" src="https://www.figma.com/api/mcp/asset/8beedf7c-b82b-42b4-a08d-87609dcaea0c.svg" alt="">
+        <span>DESIGNER BLOUSES</span>
+      </div>
+      <div class="trust-item">
+        <img class="icon" src="https://www.figma.com/api/mcp/asset/093af664-374e-455a-9274-f3bc19f91458.svg" alt="">
+        <span>BRIDAL SPECIALISTS</span>
+      </div>
+      <div class="trust-item">
+        <img class="icon" src="https://www.figma.com/api/mcp/asset/0abddddf-ab48-4e9e-8a4c-1f024dbdf29f.svg" alt="">
+        <span>PRACTICAL TRAINING</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BLOUSE HOUSE SERVICES (Bento Grid) -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="section-heading">
+        <span class="eyebrow-text">THE BOUTIQUE</span>
+        <h2>Exquisite Craftsmanship for Every Silhouette</h2>
+        <hr class="divider">
+      </div>
+
+      <div class="bento-grid">
+        <!-- Large Feature Card -->
+        <div class="bento-card card-large">
+          <img class="bg" src="https://www.figma.com/api/mcp/asset/96442590-76cf-45ff-bd92-4367953bee37.png" alt="Bridal masterpiece blouse detail">
+          <div class="gradient"></div>
+          <div class="card-content">
+            <span class="tag">SIGNATURE</span>
+            <h3>Bridal Masterpieces</h3>
+            <p>Bespoke bridal blouses meticulously handcrafted to make your special day unforgettable.</p>
+          </div>
+        </div>
+
+        <!-- Small Card 1 -->
+        <div class="bento-card card-small">
+          <img class="bg" src="https://www.figma.com/api/mcp/asset/39c0c90f-0e82-477c-a1ca-1439d0ed46d7.png" alt="Designer blouse">
+          <div class="gradient"></div>
+          <div class="card-content">
+            <h3>Designer Blouses</h3>
+          </div>
+        </div>
+
+        <!-- Small Card 2 -->
+        <div class="bento-card card-small">
+          <img class="bg" src="https://www.figma.com/api/mcp/asset/8fb66db2-a45d-4778-9f2f-d81de348927e.png" alt="Custom design detail">
+          <div class="gradient"></div>
+          <div class="card-content">
+            <h3>Custom Design</h3>
+          </div>
+        </div>
+
+        <!-- Wide Card (text only) -->
+        <div class="bento-card card-wide">
+          <div class="card-panel">
+            <div class="icon-row">
+              <img src="https://www.figma.com/api/mcp/asset/2ba3bfbc-d231-4ad4-9470-cd43df0b4235.svg" alt="" style="height:25px;width:auto;">
+            </div>
+            <h3>Alterations &amp; Restyling</h3>
+            <p>Precision adjustments to breathe new life into your cherished garments.</p>
+          </div>
+        </div>
+
+        <!-- Wide Card with image -->
+        <div class="bento-card card-wide-img">
+          <img class="bg" src="https://www.figma.com/api/mcp/asset/8051b4df-63ed-4aaf-844e-32da06d0cf03.png" alt="Neck and sleeve detail">
+          <div class="gradient"></div>
+          <div class="card-content">
+            <div>
+              <h3>Neck &amp; Sleeve Detail</h3>
+              <a href="#" class="view-link">
+                View Gallery
+                <img src="https://www.figma.com/api/mcp/asset/e63c6625-fbf1-43f7-9d2b-9826053bd5a3.svg" alt="" style="filter:invert(1);">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">Mrs Stitch</div>
+        <div class="brand-sub">BLOUSE HOUSE</div>
+        <p>Crafting elegance and shaping the future of fashion in Chennai through expert tailoring and education.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <img src="https://www.figma.com/api/mcp/asset/ea307e43-fb55-4f4a-bb22-7703eabac302.svg" alt="Instagram" style="filter:invert(1);">
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="https://www.figma.com/api/mcp/asset/b293008f-c139-439a-8170-9442e199315b.svg" alt="Facebook" style="filter:invert(1);">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>SERVICES</h4>
+        <ul>
+          <li><a href="#">Designer Blouses</a></li>
+          <li><a href="#">Bridal Stitching</a></li>
+          <li><a href="#">Custom Tailoring</a></li>
+          <li><a href="#">Alterations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>COURSES</h4>
+        <ul>
+          <li><a href="#">Beginner Tailoring</a></li>
+          <li><a href="#">Blouse Cutting</a></li>
+          <li><a href="#">Fashion Design</a></li>
+          <li><a href="#">Institute Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 MRS STITCH BLOUSE HOUSE. CRAFTING ELEGANCE IN CHENNAI.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('mainNav');
+    navToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+
+</body>
+</html>
